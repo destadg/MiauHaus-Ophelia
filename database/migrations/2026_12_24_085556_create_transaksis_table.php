@@ -6,20 +6,23 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('transaksis', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('kucing_id')->constrained('kucings')->cascadeOnDelete();
+            $table->enum('jenis_layanan', ['grooming', 'penitipan']);
+            $table->string('paket_layanan');
+            $table->integer('harga_paket');
+            $table->integer('diskon')->default(0);
+            $table->integer('total_akhir');
+            $table->date('tanggal_layanan');
+            $table->text('catatan')->nullable();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('transaksis');
